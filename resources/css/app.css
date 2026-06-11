@@ -1,0 +1,191 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+        'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-primary-50: #ecfeff;
+    --color-primary-100: #cffafe;
+    --color-primary-200: #a5f3fc;
+    --color-primary-300: #67e8f9;
+    --color-primary-400: #22d3ee;
+    --color-primary-500: #06b6d4;
+    --color-primary-600: #0891b2;
+    --color-primary-700: #0e7490;
+    --color-primary-800: #155e75;
+    --color-primary-900: #164e63;
+
+    --color-sidebar: #0f172a;
+    --color-sidebar-hover: #1e293b;
+    --color-sidebar-active: #164e63;
+}
+
+@layer base {
+    html {
+        @apply antialiased;
+    }
+
+    body {
+        @apply font-sans text-slate-800;
+    }
+
+    main input:not([type='checkbox']):not([type='radio']):not([type='submit']):not([type='button']):not([type='hidden']),
+    main select,
+    main textarea,
+    .auth-form input:not([type='checkbox']):not([type='radio']):not([type='submit']):not([type='button']):not([type='hidden']),
+    .auth-form select,
+    .auth-form textarea {
+        @apply w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 shadow-sm transition
+            placeholder:text-slate-400
+            focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20;
+    }
+
+    main table {
+        @apply w-full text-sm;
+    }
+
+    main table thead {
+        @apply border-b border-slate-200 bg-slate-50/80;
+    }
+
+    main table thead th {
+        @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500;
+    }
+
+    main table tbody tr {
+        @apply border-b border-slate-100 transition-colors last:border-0;
+    }
+
+    main table tbody tr:hover {
+        @apply bg-slate-50/60;
+    }
+
+    main table tbody td {
+        @apply px-4 py-3.5;
+    }
+}
+
+@layer components {
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition
+            focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+    }
+
+    .btn-primary {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition
+            focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60
+            bg-primary-600 text-white shadow-sm hover:bg-primary-700 focus:ring-primary-500;
+    }
+
+    .btn-secondary {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition
+            focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60
+            border border-slate-200 bg-white text-slate-700 shadow-sm hover:bg-slate-50 focus:ring-slate-300;
+    }
+
+    .btn-danger {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition
+            focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60
+            bg-red-600 text-white shadow-sm hover:bg-red-700 focus:ring-red-500;
+    }
+
+    .btn-ghost {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition
+            focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60
+            text-slate-600 hover:bg-slate-100 focus:ring-slate-300;
+    }
+
+    .btn-sm {
+        @apply px-3 py-1.5 text-xs;
+    }
+
+    .card {
+        @apply rounded-xl border border-slate-200/80 bg-white shadow-sm;
+    }
+
+    .card-body {
+        @apply p-5 sm:p-6;
+    }
+
+    .card-header {
+        @apply border-b border-slate-100 px-5 py-4 sm:px-6;
+    }
+
+    .table-card {
+        @apply overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-sm;
+    }
+
+    .page-header {
+        @apply mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between;
+    }
+
+    .page-title {
+        @apply text-xl font-semibold tracking-tight text-slate-900;
+    }
+
+    .page-subtitle {
+        @apply mt-1 text-sm text-slate-500;
+    }
+
+    .form-label {
+        @apply mb-1.5 block text-sm font-medium text-slate-700;
+    }
+
+    .form-group {
+        @apply mb-4;
+    }
+
+    .nav-link {
+        @apply flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 transition
+            hover:bg-sidebar-hover hover:text-white;
+    }
+
+    .nav-link-active {
+        @apply bg-sidebar-active text-white shadow-sm;
+    }
+
+    .nav-section {
+        @apply mb-2 mt-5 px-3 text-[11px] font-semibold uppercase tracking-widest text-slate-500 first:mt-0;
+    }
+
+    .kpi-card {
+        @apply relative overflow-hidden rounded-xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6;
+    }
+
+    .kpi-icon {
+        @apply flex h-11 w-11 items-center justify-center rounded-xl;
+    }
+
+    .filter-bar {
+        @apply mb-5 flex flex-wrap items-center gap-3 rounded-xl border border-slate-200/80 bg-white p-4 shadow-sm;
+    }
+
+    .link-primary {
+        @apply font-medium text-primary-600 transition hover:text-primary-700 hover:underline;
+    }
+
+    .empty-state {
+        @apply py-12 text-center text-sm text-slate-500;
+    }
+
+    .pagination {
+        @apply flex flex-wrap items-center gap-1;
+    }
+
+    .pagination > * {
+        @apply inline-flex min-w-9 items-center justify-center rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-50;
+    }
+
+    .pagination > span,
+    .pagination > .active {
+        @apply border-primary-500 bg-primary-50 text-primary-700;
+    }
+
+    .pagination > .disabled {
+        @apply cursor-not-allowed opacity-50;
+    }
+}
